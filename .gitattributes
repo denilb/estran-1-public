@@ -1,0 +1,5 @@
+# fins de ligne LF pour tout le texte, sur toutes les machines (Windows compris) ; données compressées et images en binaire
+* text=auto eol=lf
+*.gz binary
+*.jpg binary
+*.png binary

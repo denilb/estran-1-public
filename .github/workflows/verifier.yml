@@ -1,0 +1,35 @@
+# Contrôle du jeu sur Windows, Linux et macOS, pour chaque version de Python retenue : installation sans compilation,
+# lancement, « PRÊT », page d'accueil, entrée dans une partie, copie des fichiers de la salle 1 et de leur empreinte.
+name: Vérification
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  jeu:
+    name: ${{ matrix.os }} · Python ${{ matrix.python }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        python: ["3.10", "3.11", "3.12", "3.13", "3.14", "3.15"]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Installation (sans compilation)
+        shell: bash
+        run: |
+          python -m venv .venv
+          if [ "$RUNNER_OS" = "Windows" ]; then PY=.venv/Scripts/python; else PY=.venv/bin/python; fi
+          "$PY" -m pip install --disable-pip-version-check --only-binary=:all: -r requirements.txt
+      - name: Lancement, accueil, entrée, copies de la salle 1
+        shell: bash
+        run: |
+          if [ "$RUNNER_OS" = "Windows" ]; then PY=.venv/Scripts/python; else PY=.venv/bin/python; fi
+          "$PY" .github/verifier.py

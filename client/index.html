@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Estran-1</title>
+<link rel="stylesheet" href="/commun/socle.css">
+<link rel="stylesheet" href="/commun/interface.css">
+<script type="importmap">
+{
+  "imports": {
+    "three": "/vendor/three/build/three.webgpu.js",
+    "three/webgpu": "/vendor/three/build/three.webgpu.js",
+    "three/tsl": "/vendor/three/build/three.tsl.js",
+    "three/addons/": "/vendor/three/addons/"
+  }
+}
+</script>
+</head>
+<body>
+<script>
+  ( () => {
+    const RELOAD = 'Rechargez la page sans le cache : ⌘⇧R sur Mac, Ctrl+F5 ailleurs.';
+    const say = ( text ) => {
+      if ( window.__socleBoot ) return;
+      let el = document.getElementById( 'err' );
+      if ( ! el ) { el = document.createElement( 'div' ); el.id = 'err'; el.style.cssText = 'position:fixed;inset:auto 0 40%;text-align:center;color:#ff6a5a;font:13px ui-monospace,Menlo,monospace'; document.body.appendChild( el ); }
+      el.textContent = text;
+    };
+    addEventListener( 'error', ( e ) => say( `Le jeu n’a pas pu démarrer : ${ e.message || 'un script n’a pas pu être chargé (réseau ?)' }. ${ RELOAD }` ), true );
+    setTimeout( () => say( `Le jeu ne démarre toujours pas. ${ RELOAD }` ), 25000 );
+  } )();
+</script>
+<script type="module" src="/js/main.js"></script>
+</body>
+</html>

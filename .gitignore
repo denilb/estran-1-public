@@ -1,0 +1,8 @@
+# environnement virtuel, base locale des parties, fichiers de retour
+.venv/
+venv/
+parties/
+__pycache__/
+*.pyc
+retour-estran-*.json
+.DS_Store
